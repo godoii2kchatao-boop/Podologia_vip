@@ -33,3 +33,14 @@ do movimento o recorte nítido aparece por cima, no lugar exato. Não usa WebGL 
 
 Se trocar as imagens, atualize `--nx` / `--ny` (posição da unha, de 0 a 1) em
 `assets/css/site.css` (o JavaScript lê esses mesmos valores) e a posição do recorte em `.stage-macro`.
+
+## Refazer os renders (opcional)
+
+`tools/render/` guarda o modelo procedural do pé e a cena. Requer Python 3.13 com
+`pip install bpy scikit-image pillow`:
+
+```
+python sdf_foot.py 0.045          # gera a malha do pé e das unhas
+python render.py -- "$(cat master.json | python -c 'import json,sys;c=json.load(sys.stdin);c.update(res=[2500,2000],samples=96,out="geral.png");print(json.dumps(c))')"
+python post.py geral.png ../../assets/img/pe-geral 900,1400,2000
+```
