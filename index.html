@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PodoVip — Podologia especializada e humanizada em Campinas e Barueri</title>
+  <meta name="description" content="PodoVip: podologia especializada e humanizada, com atendimento em Campinas e Barueri. Escolha a unidade e agende sua avaliação pelo WhatsApp.">
+  <!-- Prévia de apresentação: não indexar -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F7F3EA">
+  <meta property="og:title" content="PodoVip — Podologia especializada e humanizada">
+  <meta property="og:description" content="Atendimento em Campinas e Barueri. Agende sua avaliação pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="assets/img/share.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/pe-geral-1400.webp"
+        imagesrcset="assets/img/pe-geral-900.webp 900w, assets/img/pe-geral-1400.webp 1400w, assets/img/pe-geral-2000.webp 2000w"
+        imagesizes="(min-width: 900px) 62vw, 132vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#inicio" aria-label="PodoVip, início" data-brand>
+        <!-- Logo em texto. Para trocar pelo arquivo oficial, preencha marca.logo em assets/js/config.js -->
+        <span class="wordmark">Podo<span class="vip">Vip</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="#cuidados">Cuidados</a>
+        <a href="#sobre" class="nav-hide-sm">A PodoVip</a>
+        <a href="#unidades">Unidades</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- ABERTURA -->
+    <section class="hero" id="inicio" data-state="overview" aria-label="Abertura">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="copy-overview" data-overview>
+            <p class="eyebrow">Podologia</p>
+            <h1>Podologia especializada e humanizada</h1>
+            <p class="hero-lead">Atendimento em <strong>Campinas</strong> e <strong>Barueri</strong></p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#unidades" data-agendar="geral">Agendar avaliação</a>
+              <a class="btn btn-ghost" href="#cuidados">Explorar cuidados</a>
+            </div>
+            <button type="button" class="text-button nail-text-trigger" data-nail-open aria-controls="painel-unha" aria-expanded="false">
+              Ver o detalhe da unha
+              <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M7 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="copy-detail" id="painel-unha" data-panel hidden>
+            <p class="eyebrow">Detalhe da unha</p>
+            <h2 tabindex="-1" data-panel-title>Cuidados com unha encravada</h2>
+            <p>A unha está incomodando? Converse com a equipe da PodoVip sobre uma avaliação.</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="#unidades" data-agendar="unha">Agendar avaliação</a>
+              <button type="button" class="btn btn-ghost" data-nail-close>
+                <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M13 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Voltar ao pé completo
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-visual>
+        <div class="stage" data-stage>
+          <!-- Render do modelo 3D (vista geral). Mesmo enquadramento do macro abaixo. -->
+          <img class="stage-general"
+               src="assets/img/pe-geral-1400.webp"
+               srcset="assets/img/pe-geral-900.webp 900w, assets/img/pe-geral-1400.webp 1400w, assets/img/pe-geral-2000.webp 2000w"
+               sizes="(min-width: 900px) 62vw, 132vw"
+               width="2000" height="1600" fetchpriority="high" decoding="async"
+               alt="Modelo 3D de um pé apoiado sobre superfície marfim, com a unha do dedão em destaque">
+          <!-- Recorte em alta resolução do mesmo render: entra durante a aproximação -->
+          <img class="stage-macro" data-macro data-src="assets/img/pe-macro-2200.webp"
+               width="2200" height="2200" alt="" decoding="async">
+          <button type="button" class="nail-hotspot" data-nail-open aria-controls="painel-unha" aria-expanded="false" aria-label="Toque na unha: ver cuidados com unha encravada">
+            <span class="hotspot-ring" aria-hidden="true"></span>
+            <span class="hotspot-dot" aria-hidden="true"></span>
+            <span class="hotspot-line" aria-hidden="true"></span>
+            <span class="hotspot-label" aria-hidden="true">Toque na unha</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUIDADOS -->
+    <section class="section" id="cuidados" aria-labelledby="cuidados-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Cuidados</p>
+          <h2 id="cuidados-titulo">Como podemos cuidar dos seus pés</h2>
+        </div>
+        <div class="services" data-services>
+          <!-- Preenchido a partir de assets/js/config.js (servicos) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- A MARCA -->
+    <section class="section section-brand" id="sobre" aria-labelledby="sobre-titulo">
+      <div class="wrap brand-grid">
+        <figure class="brand-media">
+          <!-- ESPAÇO PARA FOTO REAL AUTORIZADA (consultório ou equipe).
+               Troque o arquivo abaixo e o texto alternativo. Se a foto for ilustrativa,
+               mantenha o selo "Imagem ilustrativa" (classe .tag-ilustrativa). -->
+          <img src="assets/img/pe-menta-1200.webp"
+               srcset="assets/img/pe-menta-800.webp 800w, assets/img/pe-menta-1200.webp 1200w"
+               sizes="(min-width: 900px) 46vw, 92vw"
+               width="1200" height="1500" loading="lazy" decoding="async"
+               alt="Modelo 3D do pé visto de cima sobre fundo verde-menta">
+        </figure>
+        <div class="brand-copy">
+          <p class="eyebrow">A PodoVip</p>
+          <h2 id="sobre-titulo">Cuidado com os pés, perto de você</h2>
+          <p>A PodoVip oferece podologia especializada e humanizada, com atendimento em Campinas e em Barueri.</p>
+          <p>No Instagram, a equipe compartilha orientações de cuidados e conteúdos sobre a saúde dos pés.</p>
+          <a class="btn btn-ghost" data-instagram href="https://www.instagram.com/podo_vip/" target="_blank" rel="noopener">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>
+            Seguir @podo_vip
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIDADES -->
+    <section class="section section-units" id="unidades" aria-labelledby="unidades-titulo">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Unidades</p>
+          <h2 id="unidades-titulo">Onde você quer ser atendido?</h2>
+          <p class="section-lead">Escolha a unidade. A conversa abre no WhatsApp com a mensagem pronta para você revisar e enviar. <strong>A equipe confirma o horário pelo WhatsApp.</strong></p>
+        </div>
+
+        <fieldset class="subject" data-subject>
+          <legend>Assunto da mensagem</legend>
+          <label><input type="radio" name="assunto" value="geral" checked> <span>Avaliação</span></label>
+          <label><input type="radio" name="assunto" value="unha"> <span>Unha encravada</span></label>
+        </fieldset>
+
+        <div class="units" data-units>
+          <!-- Preenchido a partir de assets/js/config.js (unidades) -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <span class="wordmark wordmark-sm">Podo<span class="vip">Vip</span></span>
+        <p>Podologia especializada e humanizada.</p>
+      </div>
+      <ul class="footer-units" data-footer-units></ul>
+      <div class="footer-links">
+        <a data-instagram href="https://www.instagram.com/podo_vip/" target="_blank" rel="noopener">Instagram @podo_vip</a>
+        <a data-whatsapp-geral href="https://wa.me/5511965855836" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="wrap footer-note">
+      <p>Prévia de apresentação, fora dos buscadores. Imagens do pé: modelo 3D criado para esta prévia. Fontes Fraunces e Manrope (SIL Open Font License).</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" data-mobile-bar aria-hidden="true">
+    <a class="btn btn-primary" href="#unidades" data-agendar="geral" tabindex="-1">Agendar avaliação</a>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
