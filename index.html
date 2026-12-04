@@ -16,11 +16,11 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/abertura-900.webp" media="(min-width: 900px)"
-        imagesrcset="assets/img/abertura-600.webp 600w, assets/img/abertura-900.webp 900w, assets/img/abertura-1080.webp 1080w"
+  <link rel="preload" as="image" type="image/avif" href="assets/img/abertura-900.avif" media="(min-width: 900px)"
+        imagesrcset="assets/img/abertura-600.avif 600w, assets/img/abertura-900.avif 900w, assets/img/abertura-1080.avif 1080w"
         imagesizes="(min-width: 1240px) 520px, 42vw" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/img/abertura-m-720.webp" media="(max-width: 899px)"
-        imagesrcset="assets/img/abertura-m-720.webp 720w, assets/img/abertura-m-1080.webp 1080w"
+  <link rel="preload" as="image" type="image/avif" href="assets/img/abertura-m-720.avif" media="(max-width: 899px)"
+        imagesrcset="assets/img/abertura-m-720.avif 720w, assets/img/abertura-m-1080.avif 1080w"
         imagesizes="100vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/site.css">
   <script>document.documentElement.classList.add('js')</script>
@@ -57,8 +57,11 @@
         <figure class="hero-media">
           <!-- Render do modelo 3D: vista em três quartos (a mesma da cena #cuidados). -->
           <picture>
+            <source media="(max-width: 899px)" type="image/avif"
+                    srcset="assets/img/abertura-m-720.avif 720w, assets/img/abertura-m-1080.avif 1080w" sizes="100vw">
             <source media="(max-width: 899px)" type="image/webp"
                     srcset="assets/img/abertura-m-720.webp 720w, assets/img/abertura-m-1080.webp 1080w" sizes="100vw">
+            <source type="image/avif" srcset="assets/img/abertura-600.avif 600w, assets/img/abertura-900.avif 900w, assets/img/abertura-1080.avif 1080w" sizes="(min-width: 1240px) 520px, 42vw">
             <img src="assets/img/abertura-900.webp"
                  srcset="assets/img/abertura-600.webp 600w, assets/img/abertura-900.webp 900w, assets/img/abertura-1080.webp 1080w"
                  sizes="(min-width: 1240px) 520px, 42vw"
@@ -80,8 +83,11 @@
              A posição da unha em cada recorte fica nas variáveis --nx/--ny do CSS (.scene). -->
         <div class="scene-stage scene-stage-geral" data-stage-geral>
           <picture>
+            <source media="(max-width: 899px)" type="image/avif"
+                    srcset="assets/img/cena-geral-m-720.avif 720w, assets/img/cena-geral-m-1080.avif 1080w" sizes="100vw">
             <source media="(max-width: 899px)" type="image/webp"
                     srcset="assets/img/cena-geral-m-720.webp 720w, assets/img/cena-geral-m-1080.webp 1080w" sizes="100vw">
+            <source type="image/avif" srcset="assets/img/cena-geral-1200.avif 1200w, assets/img/cena-geral-1600.avif 1600w, assets/img/cena-geral-2400.avif 2400w" sizes="100vw">
             <img src="assets/img/cena-geral-1600.webp"
                  srcset="assets/img/cena-geral-1200.webp 1200w, assets/img/cena-geral-1600.webp 1600w, assets/img/cena-geral-2400.webp 2400w"
                  sizes="100vw" width="2400" height="1350" loading="lazy" decoding="async" alt="">
@@ -95,8 +101,11 @@
         </div>
         <div class="scene-stage scene-stage-unha" data-stage-unha>
           <picture>
+            <source media="(max-width: 899px)" type="image/avif"
+                    data-srcset="assets/img/cena-unha-m-720.avif 720w, assets/img/cena-unha-m-1080.avif 1080w" sizes="100vw">
             <source media="(max-width: 899px)" type="image/webp"
                     data-srcset="assets/img/cena-unha-m-720.webp 720w, assets/img/cena-unha-m-1080.webp 1080w" sizes="100vw">
+            <source type="image/avif" data-srcset="assets/img/cena-unha-1200.avif 1200w, assets/img/cena-unha-1600.avif 1600w, assets/img/cena-unha-2400.avif 2400w" sizes="100vw">
             <img data-src="assets/img/cena-unha-1600.webp"
                  data-srcset="assets/img/cena-unha-1200.webp 1200w, assets/img/cena-unha-1600.webp 1600w, assets/img/cena-unha-2400.webp 2400w"
                  sizes="100vw" width="2400" height="1350" decoding="async" alt="" data-unha-img>
