@@ -2,3 +2,5 @@
 shots/
 node_modules/
 .vercel/
+tools/render/*.npz
+tools/render/*.png

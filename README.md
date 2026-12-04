@@ -20,19 +20,22 @@ Site demonstrativo de portfólio e agendamento para a PodoVip (podologia em Camp
 | Orientações de cuidados | `assets/js/config.js` → `orientacoes` |
 | Mensagens que abrem no WhatsApp | `assets/js/config.js` → `mensagens` |
 | Logo | coloque o arquivo em `assets/img/` e informe o caminho em `marca.logo` (vazio = logo em texto) |
-| Foto da marca (seção "A PodoVip") | `index.html`, bloco `brand-media` (comentário indica o espaço da foto real) |
-| Imagens do pé (abertura e cartões) | `assets/img/pe-*.webp` e `unha-macro-card-*.webp` |
+| Foto do atendimento (cartão "Avaliação podológica") | coloque a foto autorizada em `assets/img/` e informe em `servicos[0].foto` (`config.js`) |
+| Imagens do pé (abertura e cena #cuidados) | `assets/img/abertura-*`, `cena-geral-*` e `cena-unha-*` (`-m-` = versão vertical do celular) |
 | Cores e fontes | topo de `assets/css/site.css` (`:root`) |
 
-## A interação "Toque na unha"
+## A cena #cuidados ("Explorar a unha")
 
-As imagens da abertura vêm de um único modelo 3D renderizado (Blender/Cycles):
-`pe-geral-*.webp` é a vista geral e `pe-macro-2200.webp` é um recorte em alta resolução
-do mesmo enquadramento. A aproximação é uma transformação CSS do palco até a unha; no meio
-do movimento o recorte nítido aparece por cima, no lugar exato. Não usa WebGL nem vídeo.
+Duas imagens do mesmo pé, renderizadas com a mesma luz: `cena-geral-*` (vista em três quartos) e
+`cena-unha-*` (close da lateral da unha do dedão). Cada uma tem um recorte 16:9 (computador) e um
+9:16 (celular). As duas cobrem a cena como uma foto. Ao tocar no ponto de luz, a vista geral avança
+até a unha enquanto o close entra no mesmo ponto (cerca de 0,7 s). Com "reduzir movimento" ativo,
+há só a troca suave entre as duas. Não usa 3D no navegador nem vídeo.
 
-Se trocar as imagens, atualize `--nx` / `--ny` (posição da unha, de 0 a 1) em
-`assets/css/site.css` (o JavaScript lê esses mesmos valores) e a posição do recorte em `.stage-macro`.
+A posição da unha em cada imagem fica em `assets/css/site.css`, no bloco `.scene`:
+`--nx/--ny` (vista geral) e `--ux/--uy` (close), de 0 a 1. O bloco `@media (max-width: 899px)`
+tem os valores das imagens verticais. Se trocar as imagens, atualize esses números.
+Os botões Campinas e Barueri usam `mensagens.unha` e o WhatsApp de cada unidade.
 
 ## Refazer os renders (opcional)
 
@@ -40,7 +43,9 @@ Se trocar as imagens, atualize `--nx` / `--ny` (posição da unha, de 0 a 1) em
 `pip install bpy scikit-image pillow`:
 
 ```
-python sdf_foot.py 0.045          # gera a malha do pé e das unhas
-python render.py -- "$(cat master.json | python -c 'import json,sys;c=json.load(sys.stdin);c.update(res=[2500,2000],samples=96,out="geral.png");print(json.dumps(c))')"
-python post.py geral.png ../../assets/img/pe-geral 900,1400,2000
+python sdf_foot.py 0.032                          # malha do pé e das unhas (com as dobras laterais)
+for k in desk-geral mob-geral desk-unha mob-unha; do
+  python render.py -- "$(cat cena-$k.json)"        # câmera, luz e materiais de cada imagem
+done
+python export.py                                   # fundo verde profundo + WebP do site
 ```

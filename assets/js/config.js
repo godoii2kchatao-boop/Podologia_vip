@@ -39,42 +39,34 @@ window.PODOVIP = {
     unha: 'Olá! Vi o site da PodoVip e gostaria de agendar uma avaliação para unha encravada na unidade de {unidade}. Quais horários estão disponíveis?'
   },
 
-  // Serviços da seção "Como podemos cuidar dos seus pés".
-  // acao: 'unha' (agenda com assunto unha encravada), 'geral' (avaliação),
-  //       'orientacoes' (abre a lista de orientações) ou 'instagram'.
+  // Cuidados exibidos abaixo da cena da unha, em "Como podemos cuidar dos seus pés".
+  // A experiência da unha encravada fica na cena principal (index.html, #cuidados).
+  // acao: 'geral' (leva às unidades) ou 'instagram' (abre o perfil).
   // Para adicionar um serviço confirmado pela proprietária, copie um bloco e ajuste.
   servicos: [
     {
-      id: 'unha-encravada',
-      destaque: true,
-      titulo: 'Cuidados com unha encravada',
-      texto: 'A unha encravada é um dos temas do Instagram da PodoVip. Se a unha está incomodando, comece por uma avaliação com a equipe.',
-      imagem: 'assets/img/unha-macro-card',
-      alt: 'Modelo 3D do dedão do pé em close, com a unha em destaque',
-      botao: 'Agendar avaliação',
-      acao: 'unha'
-    },
-    {
       id: 'avaliacao',
+      visual: 'foto',
       titulo: 'Avaliação podológica',
-      texto: 'Uma conversa sobre o que você sente e um olhar atento aos seus pés. O horário é combinado com a equipe pelo WhatsApp.',
-      imagem: 'assets/img/pe-lateral',
-      alt: 'Modelo 3D do pé visto de lado, mostrando o arco',
+      texto: 'Para quem quer entender o que está incomodando nos pés. Você escolhe a unidade e a equipe confirma o horário pelo WhatsApp.',
+      // Foto autorizada do atendimento: coloque o arquivo em assets/img/ e informe o caminho
+      // (por exemplo 'assets/img/atendimento.webp'). Vazio = espaço reservado para a foto.
+      foto: '',
+      alt: 'Atendimento na PodoVip',
       botao: 'Escolher unidade',
       acao: 'geral'
     },
     {
       id: 'orientacoes',
+      visual: 'editorial',
       titulo: 'Orientações de cuidados',
-      texto: 'Dicas do dia a dia para manter os pés bem cuidados entre uma consulta e outra.',
-      imagem: 'assets/img/pe-frente',
-      alt: 'Modelo 3D dos dedos do pé vistos de frente',
-      botao: 'Ver orientações',
-      acao: 'orientacoes'
+      texto: 'Para cuidar dos pés no dia a dia, entre uma consulta e outra. A equipe publica orientações no Instagram.',
+      botao: 'Ver conteúdos no Instagram',
+      acao: 'instagram'
     }
   ],
 
-  // Orientações gerais exibidas no cartão "Orientações de cuidados".
+  // Orientações gerais do cartão "Orientações de cuidados".
   // Substitua pelos conteúdos publicados no perfil quando a proprietária aprovar.
   orientacoes: [
     'Corte as unhas retas, sem aprofundar os cantos.',

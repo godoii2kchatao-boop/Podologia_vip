@@ -47,45 +47,38 @@
   $$('[data-instagram]').forEach(function (a) { a.href = C.marca.instagram; });
   $$('[data-whatsapp-geral]').forEach(function (a) { a.href = 'https://wa.me/' + C.marca.whatsappPadrao; });
 
-  /* ---------- Serviços ---------- */
+  /* ---------- Outros cuidados (cada um com a própria identidade) ---------- */
   var servicesEl = $('[data-services]');
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var igIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
 
   C.servicos.forEach(function (s) {
     var art = document.createElement('article');
-    art.className = 'service' + (s.destaque ? ' is-featured' : '');
     art.id = 'servico-' + s.id;
-    var media = s.imagem
-      ? '<div class="service-media"><img src="' + s.imagem + '-1200.webp" srcset="' + s.imagem + '-800.webp 800w, ' + s.imagem + '-1200.webp 1200w" sizes="' + (s.destaque ? '(min-width: 900px) 58vw, 92vw' : '(min-width: 900px) 46vw, 92vw') + '" width="1200" height="900" loading="lazy" decoding="async" alt="' + esc(s.alt || '') + '"></div>'
-      : '';
-    var action;
-    if (s.acao === 'orientacoes') {
-      action = '<button type="button" class="btn btn-ghost" aria-expanded="false" aria-controls="dicas-' + s.id + '" data-tips>' + esc(s.botao) + '</button>' +
-        '<div class="tips-wrap" id="dicas-' + s.id + '" hidden>' +
-        '<ul class="tips">' + C.orientacoes.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
-        '<p class="tips-note">Orientações gerais. Para o seu caso, fale com a equipe na avaliação.</p>' +
-        '<a class="text-button" href="' + C.marca.instagram + '" target="_blank" rel="noopener">Ver mais no Instagram ' + C.marca.instagramUsuario + '</a>' +
-        '</div>';
-    } else if (s.acao === 'instagram') {
-      action = '<a class="btn btn-ghost" href="' + C.marca.instagram + '" target="_blank" rel="noopener">' + esc(s.botao) + '</a>';
+    var html, action;
+    if (s.acao === 'instagram') {
+      action = '<a class="btn btn-ghost ig-link" href="' + C.marca.instagram + '" target="_blank" rel="noopener">' + igIcon + esc(s.botao) + '</a>';
     } else {
-      action = '<a class="btn ' + (s.destaque ? 'btn-primary' : 'btn-ghost') + '" href="#unidades" data-agendar="' + (s.acao === 'unha' ? 'unha' : 'geral') + '">' + esc(s.botao) + '</a>';
+      action = '<a class="btn btn-primary" href="#unidades" data-agendar="geral">' + esc(s.botao) + '</a>';
     }
-    art.innerHTML = media +
-      '<div class="service-body">' +
-      (s.destaque ? '<span class="service-tag">Tema do Instagram @podo_vip</span>' : '') +
-      '<h3>' + esc(s.titulo) + '</h3><p>' + esc(s.texto) + '</p>' + action + '</div>';
+    if (s.visual === 'editorial') {
+      art.className = 'service service-editorial';
+      html = '<div class="service-body">' +
+        '<h3>' + esc(s.titulo) + '</h3><p>' + esc(s.texto) + '</p>' +
+        '<ol class="tips">' + (C.orientacoes || []).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+        '<p class="tips-note">Orientações gerais. Para o seu caso, converse com a equipe na avaliação.</p>' +
+        action + '</div>';
+    } else {
+      art.className = 'service service-foto';
+      var media = s.foto
+        ? '<figure class="service-photo"><img src="' + esc(s.foto) + '" width="1200" height="900" loading="lazy" decoding="async" alt="' + esc(s.alt || '') + '"></figure>'
+        : '<figure class="service-photo"><div class="photo-slot">' +
+          '<svg aria-hidden="true" viewBox="0 0 24 24" width="30" height="30"><path d="M4 8h3l1.6-2.2h6.8L17 8h3v11H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>' +
+          '<span>Foto do atendimento</span><small>Espaço para uma foto autorizada da clínica (config.js → foto)</small></div></figure>';
+      html = media + '<div class="service-body"><h3>' + esc(s.titulo) + '</h3><p>' + esc(s.texto) + '</p>' + action + '</div>';
+    }
+    art.innerHTML = html;
     servicesEl.appendChild(art);
-  });
-
-  $$('[data-tips]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var box = document.getElementById(b.getAttribute('aria-controls'));
-      var open = b.getAttribute('aria-expanded') === 'true';
-      b.setAttribute('aria-expanded', String(!open));
-      box.hidden = open;
-      b.textContent = open ? 'Ver orientações' : 'Ocultar orientações';
-    });
   });
 
   /* ---------- Unidades ---------- */
@@ -124,80 +117,75 @@
   });
   setSubject('geral');
 
-  /* ---------- Toque na unha ---------- */
-  var hero = $('.hero');
-  var visual = $('[data-visual]');
-  var stage = $('[data-stage]');
-  var macro = $('[data-macro]');
-  var panel = $('[data-panel]');
-  var overview = $('[data-overview]');
+  /* ---------- Cena #cuidados: aproximação até a unha ---------- */
+  var scene = $('.scene');
+  var unhaImg = $('[data-unha-img]');
+  var panel = $('[data-scene-panel]');
+  var sceneCopy = $('[data-scene-overview]');
   var panelTitle = $('[data-panel-title]');
   var openers = $$('[data-nail-open]');
   var lastOpener = null;
+  var waIcon = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path d="M12 3.2a8.7 8.7 0 0 0-7.5 13.1L3.3 20.8l4.6-1.2A8.7 8.7 0 1 0 12 3.2z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 8.6c.2-.4.5-.4.8-.4h.5c.2 0 .4 0 .5.4l.7 1.6c0 .2 0 .4-.1.5l-.5.6c-.1.1-.2.3 0 .5.6 1 1.4 1.8 2.5 2.3.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.5-.1l1.6.8c.2.1.3.2.3.4 0 .7-.5 1.6-1.4 1.8-.9.2-2.2 0-4-1.1-1.6-1-2.8-2.5-3.2-3.5-.5-1.1-.2-2.1.2-2.6z" fill="currentColor"/></svg>';
 
-  function loadMacro() {
-    if (macro.src) return;
-    macro.src = macro.getAttribute('data-src');
-    var done = function () { macro.classList.add('is-ready'); };
-    if (macro.decode) macro.decode().then(done, done); else macro.onload = done;
-  }
-  // Carrega o macro logo depois da página, sem disputar com a imagem principal
-  window.addEventListener('load', function () {
-    (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(loadMacro);
+  // Botões Campinas / Barueri: WhatsApp com o assunto "unha encravada"
+  var panelUnits = $('[data-panel-units]');
+  C.unidades.forEach(function (u) {
+    var a = document.createElement('a');
+    a.className = 'btn btn-primary';
+    a.href = whatsappUrl(u, 'unha');
+    a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('data-wa-unha', u.id);
+    a.setAttribute('aria-label', u.cidade + ': abrir o WhatsApp para agendar avaliação de unha encravada nesta unidade');
+    a.innerHTML = waIcon + '<span>' + esc(u.cidade) + '</span>';
+    panelUnits.appendChild(a);
   });
 
-  // Altura do texto da abertura (o palco do celular se posiciona abaixo dele)
-  function measureCopy() {
-    var h = overview.getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
-    hero.style.setProperty('--copy-h', Math.round(h + 6) + 'px');
+  // O close é carregado quando a cena se aproxima da tela (não disputa com a abertura)
+  var unhaReady = null;
+  function loadUnha() {
+    if (unhaReady) return unhaReady;
+    $$('source[data-srcset]', scene).forEach(function (el) { el.srcset = el.getAttribute('data-srcset'); });
+    unhaImg.srcset = unhaImg.getAttribute('data-srcset');
+    unhaImg.src = unhaImg.getAttribute('data-src');
+    unhaReady = unhaImg.decode ? unhaImg.decode().catch(function () {}) : Promise.resolve();
+    return unhaReady;
   }
-  measureCopy();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureCopy);
+  if ('IntersectionObserver' in window) {
+    var pre = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { loadUnha(); pre.disconnect(); }
+    }, { rootMargin: '800px 0px' });
+    pre.observe(scene);
+  } else { loadUnha(); }
 
-  function zoomTransform() {
-    var mobile = window.innerWidth < 900;
-    var zoom = 3.5;
-    var v = visual.getBoundingClientRect();
-    // posição da unha na tela, sem transformação
-    var prev = stage.style.transform; stage.style.transform = 'none';
-    var s = stage.getBoundingClientRect();
-    stage.style.transform = prev;
-    var cs = getComputedStyle(visual);
-    var nx = s.left + s.width * parseFloat(cs.getPropertyValue('--nx')), ny = s.top + s.height * parseFloat(cs.getPropertyValue('--ny'));
-    var tx = v.left + v.width * 0.5 - nx;
-    var ty;
-    if (mobile) {
-      var p = panel.getBoundingClientRect();
-      var avail = p.top - v.top;
-      ty = v.top + avail * 0.5 - ny;   // unha centrada no espaço acima do painel
-      // zoom pelo espaço livre: a unha ocupa cerca de metade da altura disponível
-      zoom = Math.max(2.6, Math.min(3.6, 0.5 * avail / (0.074 * s.width)));
-    } else {
-      ty = v.top + v.height * 0.48 - ny;
-    }
-    return 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + zoom + ')';
-  }
+  function isOpen() { return scene.getAttribute('data-state') === 'detail'; }
 
   function openDetail(e) {
-    lastOpener = e && e.currentTarget || openers[0];
-    loadMacro();
-    hero.setAttribute('data-state', 'detail');
-    stage.style.transform = zoomTransform();
-    panel.hidden = false;
-    overview.setAttribute('aria-hidden', 'true');
-    openers.forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
-    // No celular, garante que painel e unha fiquem à vista
-    var top = hero.getBoundingClientRect().top;
-    if (top < -4) window.scrollTo({ top: window.scrollY + top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
-    setTimeout(function () { panelTitle.focus({ preventScroll: true }); }, reduceMotion.matches ? 0 : 340);
+    if (isOpen()) return;
+    lastOpener = (e && e.currentTarget) || openers[0];
+    // Garante a cena inteira na tela antes de aproximar
+    var r = scene.getBoundingClientRect();
+    if (Math.abs(r.top) > 4 && r.height <= window.innerHeight + 4) {
+      window.scrollTo({ top: window.scrollY + r.top, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+    var done = false;
+    var go = function () {
+      if (done) return; done = true;
+      scene.setAttribute('data-state', 'detail');
+      panel.hidden = false;
+      sceneCopy.setAttribute('aria-hidden', 'true');
+      openers.forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
+      setTimeout(function () { panelTitle.focus({ preventScroll: true }); }, reduceMotion.matches ? 0 : 320);
+    };
+    // espera o close decodificar (no máximo 600 ms) para a troca não piscar
+    loadUnha().then(go);
+    setTimeout(go, 600);
   }
 
   function closeDetail(refocus) {
-    if (hero.getAttribute('data-state') !== 'detail') return;
-    hero.setAttribute('data-state', 'overview');
-    stage.style.transform = '';
+    if (!isOpen()) return;
+    scene.setAttribute('data-state', 'overview');
     panel.hidden = true;
-    overview.removeAttribute('aria-hidden');
+    sceneCopy.removeAttribute('aria-hidden');
     openers.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
     if (refocus !== false && lastOpener) lastOpener.focus({ preventScroll: true });
   }
@@ -205,31 +193,21 @@
   openers.forEach(function (b) { b.addEventListener('click', openDetail); });
   $('[data-nail-close]').addEventListener('click', function () { closeDetail(true); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDetail(true); });
-  window.addEventListener('resize', function () {
-    measureCopy();
-    if (hero.getAttribute('data-state') === 'detail') {
-      stage.style.transition = 'none';
-      stage.style.transform = zoomTransform();
-      void stage.offsetWidth; stage.style.transition = '';
-    }
-  });
-  // O botão "Agendar avaliação" do painel também volta o pé ao normal ao sair da abertura
-  $('[data-panel] [data-agendar]').addEventListener('click', function () {
-    setTimeout(function () { closeDetail(false); }, 600);
-  });
 
   /* ---------- Barra fixa no celular ---------- */
   var bar = $('[data-mobile-bar]');
   var barLink = bar.querySelector('a');
   if ('IntersectionObserver' in window) {
-    var heroVisible = true, unitsVisible = false, footerVisible = false;
+    var heroVisible = true, sceneVisible = false, unitsVisible = false, footerVisible = false;
     function update() {
-      var show = !heroVisible && !unitsVisible && !footerVisible;
+      // some na abertura, na cena #cuidados (que tem a própria ação), nas unidades e no rodapé
+      var show = !heroVisible && !sceneVisible && !unitsVisible && !footerVisible;
       bar.classList.toggle('is-visible', show);
       bar.setAttribute('aria-hidden', String(!show));
       barLink.tabIndex = show ? 0 : -1;
     }
     new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; update(); }, { threshold: 0.15 }).observe($('.hero .actions'));
+    new IntersectionObserver(function (en) { sceneVisible = en[0].isIntersecting; update(); }, { rootMargin: '0px 0px -25% 0px' }).observe(scene);
     new IntersectionObserver(function (en) { unitsVisible = en[0].isIntersecting; update(); }, { rootMargin: '0px 0px -30% 0px' }).observe($('#unidades'));
     new IntersectionObserver(function (en) { footerVisible = en[0].isIntersecting; update(); }).observe($('.site-footer'));
   }

@@ -66,12 +66,35 @@ def foot_body(p):
         dt = toe_sdf(p, t)
         toes = dt if toes is None else np.minimum(toes, dt)
     d = smin(d, toes, 0.9)
+    # dobras ao redor das unhas (paroníquio): almofada logo fora da borda da unha
+    for t in TOES:
+        fp, top = nail_footprint(p, t)
+        amp = 0.075 if t[7][1] > 0.7 else 0.04
+        bump = amp*np.exp(-((fp - 0.075)/0.055)**2) * top
+        d = d - bump
     # arch
     d = smax(d, -ellipsoid(p, (10.2, 3.7, -0.8), (5.6, 2.5, 2.2)), 0.9)
     # leg cut (sculpture cap) and ground contact
     d = smax(d, p[...,2] - 9.2, 0.35)
     d = np.maximum(d, -p[...,2])
     return d
+
+def nail_footprint(p, t):
+    P0,P1,P2,r0,r1,r2,zs,(L,hw) = t
+    P1 = np.array(P1); P2 = np.array(P2)
+    dirv = P2 - P1; dirv[2] = 0; dirv /= np.linalg.norm(dirv)
+    side = np.array([-dirv[1], dirv[0], 0.0])
+    tipu = r2 * 0.84
+    q = p - P2
+    u = np.sum(q*dirv, -1); v = np.sum(q*side, -1)
+    cu = tipu - L*0.42; a = L*0.62; b = hw; n = 2.6
+    sq = (np.abs((u-cu)/a)**n + np.abs(v/b)**n)**(1.0/n)
+    fp = (sq - 1.0)*min(a, b)
+    fp_side = fp.copy()
+    fp = np.maximum(fp, u - tipu)
+    # só no dorso do dedo e não na ponta (borda livre fica solta)
+    top = np.clip((p[...,2] - (P2[2] + 0.1))/0.35, 0, 1) * np.clip((tipu - 0.05 - u)/0.2, 0, 1)
+    return fp, top
 
 def nail_sdf(p, t):
     P0,P1,P2,r0,r1,r2,zs,(L,hw) = t
@@ -89,7 +112,7 @@ def nail_sdf(p, t):
     fp = (sq - 1.0)*min(a, b)
     fp = np.maximum(fp, u - tipu)
     dt = toe_sdf(p, t)
-    raise_ = 0.05 if hw > 0.7 else 0.04
+    raise_ = 0.045 if hw > 0.7 else 0.035
     shell = np.maximum(dt - raise_, -(dt + 0.1))
     # keep top side only
     zc = P2[2] + 0.15
@@ -115,7 +138,23 @@ if __name__ == '__main__':
     if 'nails' not in sys.argv:
       v, f = mesh_from(foot_body, (-0.6, -6.3, -0.3), (26.8, 5.6, 11.2), h)
       print('foot', v.shape, f.shape)
-      np.savez(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'foot_mesh.npz'), v=v, f=f)
+      red = np.zeros(len(v), np.float32); crease = np.zeros(len(v), np.float32)
+      for t in TOES:
+          P0_,P1_,P2_ = map(np.array, t[:3]); r2_ = t[5]
+          dv_ = P2_-P1_; dv_[2]=0; dv_/=np.linalg.norm(dv_)
+          tip = P2_ + dv_*r2_*0.8
+          red = np.maximum(red, np.exp(-np.sum((v-tip)**2,1)/(0.9**2)))           # ponta dos dedos
+          red = np.maximum(red, 0.7*np.exp(-np.sum((v-(P1_+[0,0,t[4]*0.7]))**2,1)/(0.7**2)))  # junta
+          # vincos transversais sobre as juntas (dorso)
+          for J, w in ((P1_, 1.0), ((P1_+P2_)/2 + dv_*0.2, 0.7), (P0_ + dv_*0.4, 0.5)):
+              u_ = (v - J) @ dv_
+              lat = np.abs((v - J) @ np.array([-dv_[1], dv_[0], 0.0]))
+              dors = np.clip((v[:,2] - J[2])/0.5, 0, 1)
+              env = np.exp(-(u_/0.28)**2) * np.exp(-(lat/(t[4]*0.9))**2) * dors
+              crease = np.maximum(crease, w*env*(0.5+0.5*np.cos(u_*2*np.pi/0.13)))
+      red = np.maximum(red, 0.5*np.exp(-np.sum((v-[3.0,0,0.6])**2,1)/(2.5**2)))   # calcanhar
+      np.savez(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'foot_attr2.npz'), red=red, crease=crease)
+      np.savez(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'foot_mesh2.npz'), v=v, f=f)
     nails = []
     for i, t in enumerate(TOES):
         P2 = np.array(t[2]); r = t[3] + 1.0
@@ -124,6 +163,6 @@ if __name__ == '__main__':
         print('nail', i, vn.shape)
         P1_ = np.array(t[1]); P2_ = np.array(t[2]); dv_ = P2_-P1_; dv_[2]=0; dv_/=np.linalg.norm(dv_)
         uu = (vn - P2_) @ dv_; tipu = t[5]*0.84
-        edge = np.clip(1 - (tipu - uu)/0.32, 0, 1)
-        nails.append((vn, fn_, edge.astype(np.float32)))
-    np.savez(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nails_mesh.npz'), **{f'v{i}': n[0] for i, n in enumerate(nails)}, **{f'f{i}': n[1] for i, n in enumerate(nails)}, **{f'e{i}': n[2] for i, n in enumerate(nails)})
+        edge = np.clip(1 - (tipu - uu)/0.17, 0, 1); lun = np.clip(1 - (uu - (tipu - t[7][0]))/0.45, 0, 1)
+        nails.append((vn, fn_, edge.astype(np.float32), lun.astype(np.float32)))
+    np.savez(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'nails_mesh2.npz'), **{f'v{i}': n[0] for i, n in enumerate(nails)}, **{f'f{i}': n[1] for i, n in enumerate(nails)}, **{f'e{i}': n[2] for i, n in enumerate(nails)}, **{f'l{i}': n[3] for i, n in enumerate(nails)})
